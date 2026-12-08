@@ -19,7 +19,12 @@ const sizes = "(min-width: 1024px) calc((100vw - 150px) / 3), (min-width: 768px)
 const { staggering, delay } = useStagger();
 const grid = ref<{ $el: HTMLElement } | null>(null);
 const gallery = computed(() => grid.value?.$el ?? null);
-const { refresh } = useLightGallery(gallery, { video: true, settings: { speed: 500 } });
+// closeOnTap uit: per ongeluk naast de video tikken sluit de lightbox niet meer.
+// Sluiten kan met het kruisje, Escape of naar beneden swipen.
+const { refresh } = useLightGallery(gallery, {
+  video: true,
+  settings: { speed: 500, closeOnTap: false, swipeToClose: true },
+});
 
 // Na filteren: de lightbox bladert alleen door wat er nog zichtbaar is.
 watch(() => props.items, () => nextTick(refresh), { flush: "post" });

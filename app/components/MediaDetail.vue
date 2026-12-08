@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { collections, detailPath, slugOf, type MediaKind } from "~/data/media";
+import { collections, detailPath, listPath, slugOf, type MediaKind } from "~/data/media";
 import { details } from "~/data/details";
 import videoMeta from "~/data/video-meta.json";
 
@@ -53,7 +53,7 @@ useJsonLd({
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Postproducties", item: absolute("/") },
-        { "@type": "ListItem", position: 2, name: kindLabel === "Video" ? "Video's" : "Animaties", item: absolute(`/${props.kind}`) },
+        { "@type": "ListItem", position: 2, name: kindLabel === "Video" ? "Video's" : "Animaties", item: absolute(listPath(props.kind)) },
         { "@type": "ListItem", position: 3, name: item.title, item: absolute(detailPath(props.kind, item)) },
       ],
     },
@@ -78,7 +78,7 @@ const facts = [
 
 <template>
   <article class="p-4 lg:p-12 max-w-6xl mx-auto">
-    <NuxtLink :to="`/${kind}`" class="inline-flex items-center gap-2 text-brand hover:underline mb-6">
+    <NuxtLink :to="listPath(kind)" class="inline-flex items-center gap-2 text-brand hover:underline mb-6">
       <span aria-hidden="true">←</span> Terug naar {{ label }}
     </NuxtLink>
 

@@ -67,6 +67,9 @@ export function slugOf(item: MediaItem): string {
   return item.slug ?? slugify(item.title);
 }
 
+/** Overzichtspagina per soort: de video's staan op de homepage. */
+export const listPath = (kind: MediaKind) => (kind === "videos" ? "/" : `/${kind}`);
+
 export const detailPath = (kind: MediaKind, item: MediaItem) => `/${kind}/${slugOf(item)}`;
 
 /** Alle detailpagina's, zodat ze bij `nuxt generate` vooraf gerenderd worden. */

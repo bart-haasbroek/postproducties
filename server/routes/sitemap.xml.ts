@@ -1,6 +1,6 @@
 import { detailRoutes } from "../../app/data/media";
 
-const pages = ["/", "/videos", "/animaties", "/postproducties", "/over-mij", ...detailRoutes];
+const pages = ["/", "/animaties", "/fotos", "/postproducties", "/over-mij", ...detailRoutes];
 
 export default defineEventHandler((event) => {
   const base = useRuntimeConfig(event).public.siteUrl.replace(/\/$/, "");

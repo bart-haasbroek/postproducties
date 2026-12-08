@@ -64,7 +64,7 @@ usePageSeo({
         </p>
         <div class="flex flex-wrap gap-3">
           <NuxtLink
-            to="/videos"
+            to="/"
             class="px-5 py-3 rounded-sm bg-white text-brand font-semibold hover:bg-[#333] hover:text-white transition-colors"
           >
             Bekijk video's

@@ -53,5 +53,7 @@ export default defineNuxtConfig({
 
   routeRules: {
     "/**": { prerender: true },
+    // De video's staan sinds de herindeling op de homepage.
+    "/videos": { redirect: { to: "/", statusCode: 301 } },
   },
 });

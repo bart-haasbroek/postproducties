@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { navItems } from "~/data/nav";
+import { navItems, type NavItem } from "~/data/nav";
 
 const menuIsOpen = ref(false);
 
@@ -26,8 +26,10 @@ useJsonLd({
 const route = useRoute();
 
 // "Videos" blijft actief op /videos/... (detailpagina's); "Fotos" (/) alleen op de homepage.
-const isActive = (to: string) =>
-  route.path === to || (to !== "/" && route.path.startsWith(`${to}/`));
+const isActive = (item: NavItem) =>
+  route.path === item.to ||
+  (item.to !== "/" && route.path.startsWith(`${item.to}/`)) ||
+  (!!item.section && route.path.startsWith(`${item.section}/`));
 </script>
 
 <template>
@@ -45,7 +47,7 @@ const isActive = (to: string) =>
           <NuxtLink
             :to="item.to"
             class="flex gap-3 items-center text-xl px-6 py-6 text-brand"
-            :class="{ 'is-active': isActive(item.to) }"
+            :class="{ 'is-active': isActive(item) }"
             @click="menuIsOpen = false"
           >
             <NavIcon :item="item" :size="item.mobileSize" />
@@ -94,7 +96,7 @@ const isActive = (to: string) =>
             <NuxtLink
               :to="item.to"
               class="py-3 gap-1 hover:bg-white flex flex-col text-white hover:text-[#333] items-center text-xl transition-all rounded-xs"
-              :class="{ 'is-active': isActive(item.to) }"
+              :class="{ 'is-active': isActive(item) }"
             >
               <NavIcon :item="item" :size="item.desktopSize" />
               <span :class="item.labelClass">{{ item.label }}</span>
