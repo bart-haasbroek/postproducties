@@ -2,9 +2,9 @@ import tailwindcss from "@tailwindcss/vite";
 import { detailRoutes } from "./app/data/media";
 
 // Het domein van de site, voor canonical-urls, de sitemap en deelafbeeldingen.
-// Zet NUXT_PUBLIC_SITE_URL bij het bouwen (bijv. in Netlify/Vercel), anders staat er een placeholder.
-const siteUrl = process.env.NUXT_PUBLIC_SITE_URL ?? "https://www.jouwdomein.nl";
-if (!process.env.NUXT_PUBLIC_SITE_URL) {
+// Volgorde: NUXT_PUBLIC_SITE_URL, anders URL (die zet Netlify zelf: het hoofddomein van de site).
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || process.env.URL || "https://www.jouwdomein.nl";
+if (!process.env.NUXT_PUBLIC_SITE_URL && !process.env.URL) {
   console.warn(`⚠ NUXT_PUBLIC_SITE_URL is niet gezet; SEO-urls gebruiken ${siteUrl}`);
 }
 
@@ -53,8 +53,5 @@ export default defineNuxtConfig({
 
   routeRules: {
     "/**": { prerender: true },
-    "/images/**": { headers: { "cache-control": "public, max-age=604800" } },
-    "/videos/**": { headers: { "cache-control": "public, max-age=604800" } },
-    "/animations/**": { headers: { "cache-control": "public, max-age=604800" } },
   },
 });

@@ -13,7 +13,9 @@ Node 22.21+ of 24.11+ is nodig.
 
 ## Bouwen
 
-Zet het domein, anders gebruiken canonical-urls, sitemap en deelafbeeldingen een placeholder:
+Op Netlify gaat dit vanzelf (`netlify.toml`: Node 22, `npm run generate`, publiceert `.output/public`;
+het domein komt uit Netlify's `URL`). Lokaal of elders: zet het domein, anders gebruiken
+canonical-urls, sitemap en deelafbeeldingen een placeholder:
 
 ```bash
 NUXT_PUBLIC_SITE_URL=https://www.jouwdomein.nl npm run generate   # statische site in .output/public (voor Netlify, Vercel, enz.)

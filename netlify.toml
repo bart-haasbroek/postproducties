@@ -1,0 +1,30 @@
+# Netlify: statische site (nuxt generate).
+[build]
+  command = "npm run generate"
+  publish = ".output/public"
+
+[build.environment]
+  # Nuxt 4 vraagt Node ^22.21 of ^24.11 (zie "engines" in package.json).
+  NODE_VERSION = "22"
+
+# Bestanden in _nuxt hebben een hash in de naam en veranderen nooit.
+[[headers]]
+  for = "/_nuxt/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Media: een week cachen (bestandsnamen hebben geen hash).
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/animations/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
