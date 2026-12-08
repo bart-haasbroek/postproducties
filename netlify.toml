@@ -1,7 +1,9 @@
 # Netlify: statische site (nuxt generate).
 [build]
   command = "npm run generate"
-  publish = ".output/public"
+  # Op Netlify kiest Nuxt zelf de preset netlify-static, die naar dist schrijft
+  # (lokaal is dat .output/public).
+  publish = "dist"
 
 [build.environment]
   # Nuxt 4 vraagt Node ^22.21 of ^24.11 (zie "engines" in package.json).

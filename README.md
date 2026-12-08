@@ -13,7 +13,7 @@ Node 22.21+ of 24.11+ is nodig.
 
 ## Bouwen
 
-Op Netlify gaat dit vanzelf (`netlify.toml`: Node 22, `npm run generate`, publiceert `.output/public`;
+Op Netlify gaat dit vanzelf (`netlify.toml`: Node 22, `npm run generate`, publiceert `dist`, waar de preset `netlify-static` naartoe schrijft;
 het domein komt uit Netlify's `URL`). Lokaal of elders: zet het domein, anders gebruiken
 canonical-urls, sitemap en deelafbeeldingen een placeholder:
 
