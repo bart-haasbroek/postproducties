@@ -32,14 +32,16 @@ watch(() => props.items, () => nextTick(refresh), { flush: "post" });
 // lightGallery leest href als bron (href → src). De href wijst naar de detailpagina
 // (voor zoekmachines, nieuw tabblad en toetsenbord); de lege data-src erna overschrijft
 // die bron, zodat lightGallery de tegel als HTML5-video uit data-video afspeelt.
-const videoData = (src: string) =>
-  JSON.stringify({
-    source: [{ src, type: "video/mp4" }],
-    attributes: { ...props.attributes, playsinline: true, loop: true },
-  });
-
 const escapeHtml = (text: string) =>
   text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+// data-title: voor de statistiek (zie plugins/analytics.client.ts). lightGallery zet
+// attributes zonder escaping in de html, dus de titel wordt hier ge-escaped.
+const videoData = (item: MediaItem) =>
+  JSON.stringify({
+    source: [{ src: item.src, type: "video/mp4" }],
+    attributes: { ...props.attributes, playsinline: true, loop: true, "data-title": escapeHtml(item.title) },
+  });
 
 // Balk onderin de lightbox met titel en een link naar de detailpagina.
 const caption = (item: MediaItem) => `
@@ -60,7 +62,7 @@ const caption = (item: MediaItem) => `
       :style="delay(index + 1)"
       :href="detailPath(kind, item)"
       data-src=""
-      :data-video="videoData(item.src)"
+      :data-video="videoData(item)"
       :data-poster="image(item.thumb).src('webp')"
       :data-sub-html="caption(item)"
       :class="linkClass"

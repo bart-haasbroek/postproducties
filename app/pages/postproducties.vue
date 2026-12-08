@@ -65,12 +65,14 @@ usePageSeo({
         <div class="flex flex-wrap gap-3">
           <NuxtLink
             to="/"
+            @click="track('knop postproducties', { naar: 'video\'s' })"
             class="px-5 py-3 rounded-sm bg-white text-brand font-semibold hover:bg-[#333] hover:text-white transition-colors"
           >
             Bekijk video's
           </NuxtLink>
           <NuxtLink
             to="/animaties"
+            @click="track('knop postproducties', { naar: 'animaties' })"
             class="px-5 py-3 rounded-sm border-2 border-white font-semibold hover:bg-white hover:text-brand transition-colors"
           >
             Bekijk animaties

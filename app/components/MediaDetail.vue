@@ -88,6 +88,7 @@ const facts = [
       <video
         class="w-full max-h-[75dvh] mx-auto"
         :src="item.src"
+        :data-title="item.title"
         :poster="poster.src('webp')"
         controls
         playsinline

@@ -20,6 +20,7 @@ const active = computed(() => {
 });
 
 function select(category: string | null) {
+  track("filter", { categorie: category ?? "alle" });
   navigateTo(
     { query: { ...route.query, categorie: category ? slugify(category) : undefined } },
     { replace: true },

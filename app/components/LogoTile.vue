@@ -10,6 +10,7 @@ defineProps<{ aspect: string }>();
     class="logo-tile relative group grid max-md:hidden place-items-center bg-brand text-white outline-none overflow-hidden"
     :class="aspect"
     aria-label="Over Postproducties"
+    @click="track('logotegel')"
   >
     <!-- Logo blijft in het midden; de tekst hangt er direct onder en verschijnt bij hover. -->
     <span class="relative block w-3/4 max-w-80">

@@ -55,6 +55,9 @@ const isActive = (item: NavItem) =>
           </NuxtLink>
         </li>
       </ul>
+      <NuxtLink to="/privacy" class="block px-6 py-4 text-sm text-[#6b7280]" @click="menuIsOpen = false">
+        Privacy
+      </NuxtLink>
     </nav>
     <div
       class="h-20 w-full bg-brand flex items-center justify-end gap-2 pl-5 pr-8 md:hidden"
@@ -88,7 +91,7 @@ const isActive = (item: NavItem) =>
         </span>
       </button>
     </div>
-    <aside class="h-full bg-[#333] hidden md:block">
+    <aside class="h-full bg-[#333] hidden md:flex md:flex-col overflow-y-auto">
       <FilterToggle variant="desktop" />
       <nav>
         <ul class="flex flex-col gap-2">
@@ -104,6 +107,9 @@ const isActive = (item: NavItem) =>
           </li>
         </ul>
       </nav>
+      <NuxtLink to="/privacy" class="mt-auto py-3 text-center text-xs text-white/50 hover:text-white transition-colors">
+        Privacy
+      </NuxtLink>
     </aside>
     <main class="overflow-y-scroll overflow-x-hidden">
       <FilterBar />

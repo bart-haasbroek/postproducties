@@ -25,6 +25,7 @@ export function useLightGallery(el: Ref<HTMLElement | null>, options: Options = 
     event.preventDefault();
     event.stopPropagation();
     instance?.closeGallery(true);
+    track("meer over", { naar: link.getAttribute("href")! });
     navigateTo(link.getAttribute("href")!);
   }
 
@@ -46,6 +47,13 @@ export function useLightGallery(el: Ref<HTMLElement | null>, options: Options = 
       ...options.settings,
     });
     document.addEventListener("click", onRouteLink, true);
+
+    // Statistiek: welk item is in de lightbox geopend (titel, of alt-tekst bij foto's).
+    el.value.addEventListener("lgAfterOpen", () => {
+      const item = instance?.items[instance.index] as HTMLElement | undefined;
+      const titel = item?.getAttribute("aria-label") || item?.querySelector("img")?.alt || "onbekend";
+      track("lightbox geopend", { titel });
+    });
   });
 
   onBeforeUnmount(() => {
