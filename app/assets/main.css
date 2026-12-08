@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* Huisstijlkleur */
+  --color-brand: #0c6285;
+}
+
+body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+div#__nuxt {
+  min-height: 100%;
+}
+
+/* Tailwind v4 geeft knoppen standaard geen pointer meer; v3 deed dat wel. */
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Balk onderin de lightbox (video's en animaties). Staat buiten de Vue-boom, dus globaal. */
+.lg-sub-html:has(.lg-cta) {
+  padding: 0;
+  background: none;
+  text-align: left;
+}
+
+.lg-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: rgb(0 0 0 / 0.75);
+  border-top: 4px solid var(--color-brand);
+}
+
+.lg-cta-title {
+  color: white;
+  font-size: 1.125rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lg-cta-button {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background: var(--color-brand);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.lg-cta-button:hover,
+.lg-cta-button:focus-visible {
+  background: white;
+  color: var(--color-brand);
+}
+
+/* Filteren van een raster (zoals mixitup): items schuiven naar hun nieuwe plek en faden in. */
+.filter-move {
+  transition: transform 0.5s ease;
+}
+
+.filter-enter-active {
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.filter-enter-from {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.filter-leave-active {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-move,
+  .filter-enter-active {
+    transition: none;
+  }
+}
+
+/* Logo als masker: neemt de tekstkleur (currentColor) aan. */
+.logo-mask {
+  background-color: currentColor;
+  mask: url("/logo-mark.svg") center / contain no-repeat;
+}
+
+.logo-mask--full {
+  mask-image: url("/logo.svg");
+}
+
+/* Logo bovenin de lightbox. */
+.lg-toolbar::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  translate: -50% 0;
+  width: 150px;
+  height: 30px;
+  background-color: white;
+  opacity: 0.85;
+  mask: url("/logo.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Paginatransitie: fade (de zijbalk blijft staan). */
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.page-fade-enter-from,
+.page-fade-leave-to {
+  opacity: 0;
+}
+
+/* Tegels gespreid inanimeren bij binnenkomst op een pagina (zie useStagger). */
+.stagger > * {
+  animation: tile-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 35ms + 0.05s);
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger > * {
+    animation: none;
+  }
+}
+
+/* Categorieknoppen wisselen mee met de pagina. */
+.chip-enter-active {
+  transition: opacity 0.3s ease 0.1s;
+}
+
+.chip-enter-from {
+  opacity: 0;
+}
+
+.chip-leave-active {
+  display: none;
+}
