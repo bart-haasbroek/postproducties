@@ -13,7 +13,12 @@ if (!process.env.NUXT_PUBLIC_SITE_URL && !process.env.URL) {
 // domein, dus niet op localhost of Netlify-previews. Ander domein later: niets aanpassen.
 const umamiWebsiteId = "24888e75-b2b4-45e9-905a-20ae8c4dc7fa";
 const siteHost = new URL(siteUrl).host;
-const analyticsHosts = [siteHost, siteHost.startsWith("www.") ? siteHost.slice(4) : `www.${siteHost}`];
+const analyticsHosts = [
+  siteHost,
+  siteHost.startsWith("www.") ? siteHost.slice(4) : `www.${siteHost}`,
+  // Ook het vaste Netlify-adres (bijv. marinapost.netlify.app); previews tellen niet mee.
+  ...(process.env.SITE_NAME ? [`${process.env.SITE_NAME}.netlify.app`] : []),
+];
 const analyticsScript = process.env.NUXT_PUBLIC_SITE_URL || process.env.URL
   ? [{ src: "https://cloud.umami.is/script.js", defer: true, "data-website-id": umamiWebsiteId, "data-domains": analyticsHosts.join(",") }]
   : [];
