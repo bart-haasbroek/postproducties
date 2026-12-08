@@ -47,8 +47,8 @@ const filtering = computed(() => available.value && typeof route.query.categorie
       <!-- Stip: er staat een categorie aan. -->
       <span
         v-if="filtering"
-        class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-brand ring-2"
-        :class="variant === 'desktop' && !open ? 'ring-[#333]' : 'ring-white'"
+        class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full"
+        :class="variant === 'desktop' && !open ? 'bg-brand ring-2 ring-[#333]' : 'bg-white'"
       />
     </span>
     <span v-if="variant === 'desktop'">Filter</span>

@@ -24,6 +24,9 @@ const { refresh } = useLightGallery(gallery, { video: true, settings: { speed: 5
 // Na filteren: de lightbox bladert alleen door wat er nog zichtbaar is.
 watch(() => props.items, () => nextTick(refresh), { flush: "post" });
 
+// lightGallery leest href als bron (href → src). De href wijst naar de detailpagina
+// (voor zoekmachines, nieuw tabblad en toetsenbord); de lege data-src erna overschrijft
+// die bron, zodat lightGallery de tegel als HTML5-video uit data-video afspeelt.
 const videoData = (src: string) =>
   JSON.stringify({
     source: [{ src, type: "video/mp4" }],
@@ -50,7 +53,8 @@ const caption = (item: MediaItem) => `
       v-for="(item, index) of items"
       :key="item.src"
       :style="delay(index + 1)"
-      :href="item.src"
+      :href="detailPath(kind, item)"
+      data-src=""
       :data-video="videoData(item.src)"
       :data-poster="image(item.thumb).src('webp')"
       :data-sub-html="caption(item)"

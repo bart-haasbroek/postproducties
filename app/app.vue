@@ -31,7 +31,10 @@ const isActive = (to: string) =>
 </script>
 
 <template>
-  <div class="w-screen h-dvh grid grid-cols-[1fr] md:grid-cols-[150px_1fr]">
+  <!-- Vaste rijen: zonder deze rekt de rij van de mobiele kop op (witte strook onder de balk). -->
+  <div
+    class="w-screen h-dvh grid grid-cols-[1fr] grid-rows-[auto_minmax(0,1fr)] md:grid-cols-[150px_1fr] md:grid-rows-[minmax(0,1fr)]"
+  >
     <nav
       id="mobile-menu"
       :class="menuIsOpen ? 'right-0' : '-right-[95vw] invisible'"
